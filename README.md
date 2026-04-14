@@ -71,3 +71,11 @@ export default defineConfig([
   },
 ])
 ```
+# Heroes APP
+
+##Levantar dev
+
+1. Clonar el repositorio.
+2. Editar el archivo `.env` con las variables de entorno , con base en el archivo `.env.template`.
+3. Ejecutar `npm install`.
+4. Una vez instaladas las dependencias de node, ejecutar `npm run dev`.
