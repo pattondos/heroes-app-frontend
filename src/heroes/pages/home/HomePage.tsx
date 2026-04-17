@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router"
-import { useMemo } from "react"
+import { useMemo, use } from "react"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CustomJumbotron } from "@/components/custom/CustomJumbotron"
@@ -9,6 +9,8 @@ import HeroGrid from "@/heroes/components/HeroGrid"
 import CustomPagination from "@/components/custom/CustomPagination"
 import { useHeroSummary } from "@/heroes/hooks/useHeroSummary"
 import { usePaginatedHero } from "@/heroes/hooks/usePaginatedHero"
+import { FavoriteHeroContext } from "@/heroes/context/FavoriteHeroContext"
+
 
 export  const HomePage = ()=> {
 
@@ -23,6 +25,8 @@ export  const HomePage = ()=> {
 
       return validTabs.includes(activeTab) ? activeTab : 'all';
   }, [activeTab])
+
+  const { favoriteCount, favorites } = use(FavoriteHeroContext);
 
   const { data: heroesResponse } = usePaginatedHero(+page, +limit, category);
   const { data: summary } = useHeroSummary();
@@ -65,7 +69,7 @@ export  const HomePage = ()=> {
               value="favorites" 
               className="flex items-center gap-2"
             >
-              Favoritos (3)
+              Favoritos ({favoriteCount})
             </TabsTrigger>
             <TabsTrigger
               onClick={() => setSearchParams((prev) => {
@@ -100,6 +104,7 @@ export  const HomePage = ()=> {
             {/* GRID SOLO FAVORITOS */}
           <TabsContent value="favorites">
               <h1>Personajes favoritos</h1>
+              <HeroGrid heroes={ favorites }/>
           </TabsContent>
 
             {/* GRID HÉROES */}
@@ -116,7 +121,11 @@ export  const HomePage = ()=> {
         </Tabs>
 
         {/* Pagination */}
-        <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
+        {
+          selectedTab !== 'favorites' &&(
+            <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
+          )
+        }
 
       </>
     </>

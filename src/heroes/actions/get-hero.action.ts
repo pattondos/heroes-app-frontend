@@ -9,7 +9,7 @@ export const getHeroAction = async (slugId: string) => {
 
     return {
         ...data,
-        image: `${BASE_URL}/${data.image}`
+        image: `${BASE_URL}/images/${data.image}`
     }
 
 }
