@@ -1,6 +1,6 @@
 import { CustomJumbotron } from "@/components/custom/CustomJumbotron"
 import HeroStats from "@/heroes/components/HeroStats"
-import SearchControls from "./ui/SearchControls"
+import { SearchControls } from "./ui/SearchControls"
 import { CustomBreadCrumb } from "@/components/custom/CustomBreadCrumbs"
 import { HeroGrid } from "@/heroes/components/HeroGrid"
 import { useQuery } from "@tanstack/react-query"

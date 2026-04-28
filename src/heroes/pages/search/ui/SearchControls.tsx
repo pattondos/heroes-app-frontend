@@ -11,7 +11,7 @@ import {
   AccordionItem,
 } from "@/components/ui/accordion"
 
-const SearchControls = () => {
+export const SearchControls = () => {
     const [ searchParams, setSearchParams] = useSearchParams();
     const inputRef = useRef<HTMLInputElement>(null);
     const activeAccordion = searchParams.get('active-accordion') ?? '';
